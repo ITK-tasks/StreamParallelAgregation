@@ -5,18 +5,18 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class StreamParallelAgregation {
-    public void printAverageGradesForSubjects (final List<Student> students) {
 
-        students.stream()
+    public void printAverageGradesForSubjects (final List<Student> students) {
+        students.parallelStream()
                 .flatMap(student -> student.getGrades().entrySet().stream())
                 .collect(
-                        Collectors.groupingBy(
+                        Collectors.groupingByConcurrent(
                                 Map.Entry::getKey,
-                                Collectors.summarizingInt(Map.Entry::getValue)
+                                Collectors.averagingInt(Map.Entry::getValue)
                         )
                 )
-                .forEach((subject, statistics)
-                        -> System.out.printf("%s: %.2f%n", subject, statistics.getAverage())
+                .forEach((subject, averageGrade)
+                        -> System.out.printf("%-10s: %.2f%n", subject, averageGrade)
         );
     }
 
