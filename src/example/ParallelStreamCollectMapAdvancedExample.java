@@ -12,5 +12,7 @@ public class ParallelStreamCollectMapAdvancedExample {
                 new Student("Student3", Map.of("Math", 88, "Chemistry", 92)),
                 new Student("Student4", Map.of("Physics", 78, "Chemistry", 85))
         );
+        StreamParallelAgregation streamParallelAgregation = new StreamParallelAgregation();
+        streamParallelAgregation.printAverageGradesForSubjects(students);
     }
 }
